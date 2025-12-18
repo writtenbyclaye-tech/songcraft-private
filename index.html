@@ -1,0 +1,80 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1">&lt;title&gt;SongCraft Private&lt;/title&gt;</p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1">body { font-family: sans-serif; padding: 20px; max-width: 600px; margin: auto; }</p>
+<p class="p1">textarea, input, select, button { width: 100%; margin: 5px 0; padding: 8px; }</p>
+<p class="p1">pre { border: 1px solid #ccc; padding: 10px; white-space: pre-wrap; }</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1">&lt;h2&gt;SongCraft Private&lt;/h2&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;label&gt;Style:&lt;/label&gt;</p>
+<p class="p1">&lt;select id="style"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;option&gt;Modern Nashville&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;option&gt;Mainstream R&amp;B&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;option&gt;Sparse Alt-R&amp;B&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;option&gt;Confessional&lt;/option&gt;</p>
+<p class="p1">&lt;/select&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;label&gt;Instruction / Lyrics Idea:&lt;/label&gt;</p>
+<p class="p1">&lt;textarea id="promptText" rows="3"&gt;&lt;/textarea&gt;</p>
+<p class="p1">&lt;button onclick="generateLyrics()"&gt;Generate Lyrics&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;h3&gt;Output:&lt;/h3&gt;</p>
+<p class="p1">&lt;pre id="output"&gt;&lt;/pre&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;h3&gt;Word Tools&lt;/h3&gt;</p>
+<p class="p1">&lt;input id="wordInput" placeholder="Enter word"&gt;</p>
+<p class="p1">&lt;select id="functionType"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;option value="rhymes"&gt;Rhymes&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;option value="soundsLike"&gt;Sounds Like&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;option value="syllables"&gt;Syllables&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;option value="definitions"&gt;Definitions&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;option value="synonyms"&gt;Synonyms&lt;/option&gt;</p>
+<p class="p1">&lt;/select&gt;</p>
+<p class="p1">&lt;button onclick="wordTool()"&gt;Get Word Data&lt;/button&gt;</p>
+<p class="p1">&lt;pre id="wordOutput"&gt;&lt;/pre&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">async function generateLyrics() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const style = document.getElementById('style').value;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const promptText = document.getElementById('promptText').value;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const res = await fetch('/generate', {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>method:'POST',</p>
+<p class="p1"><span class="Apple-converted-space">    </span>headers:{'Content-Type':'application/json'},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>body: JSON.stringify({ style, promptText })</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const data = await res.json();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('output').innerText = data.output;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">async function wordTool() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const word = document.getElementById('wordInput').value;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const functionType = document.getElementById('functionType').value;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const res = await fetch(`/wordtools?word=${encodeURIComponent(word)}&amp;functionType=${functionType}`);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const data = await res.json();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('wordOutput').innerText = JSON.stringify(data, null, 2);</p>
+<p class="p1">}</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
